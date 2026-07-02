@@ -18,6 +18,8 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path
 from tasks import views
+from empleados import views as emp_views
+from empleados import views_cbv as emp_cbv
 
 urlpatterns = [
     path("admin/", admin.site.urls),
@@ -31,4 +33,27 @@ urlpatterns = [
     path("task/<int:task_id>/delete", views.delete_task, name="delete_task"),
     path("logout/", views.signout, name="logout"),
     path("signin/", views.signin, name="signin"),
+    
+     # ---------- Empleados / Cargos — VBF ----------
+    path("cargos/", emp_views.cargo_list, name="cargo_list"),
+    path("cargos/crear/", emp_views.cargo_create, name="cargo_create"),
+    path("cargos/<int:cargo_id>/editar/", emp_views.cargo_update, name="cargo_update"),
+    path("cargos/<int:cargo_id>/eliminar/", emp_views.cargo_delete, name="cargo_delete"),
+
+    path("empleados/", emp_views.empleado_list, name="empleado_list"),
+    path("empleados/crear/", emp_views.empleado_create, name="empleado_create"),
+    path("empleados/<int:empleado_id>/editar/", emp_views.empleado_update, name="empleado_update"),
+    path("empleados/<int:empleado_id>/eliminar/", emp_views.empleado_delete, name="empleado_delete"),
+    
+    # ---------- Empleados / Cargos — VBC ----------
+    path("cbv/cargos/", emp_cbv.CargoListView.as_view(), name="cargo_list_cbv"),
+    path("cbv/cargos/crear/", emp_cbv.CargoCreateView.as_view(), name="cargo_create_cbv"),
+    path("cbv/cargos/<int:pk>/editar/", emp_cbv.CargoUpdateView.as_view(), name="cargo_update_cbv"),
+    path("cbv/cargos/<int:pk>/eliminar/", emp_cbv.CargoDeleteView.as_view(), name="cargo_delete_cbv"),
+
+    path("cbv/empleados/", emp_cbv.EmpleadoListView.as_view(), name="empleado_list_cbv"),
+    path("cbv/empleados/crear/", emp_cbv.EmpleadoCreateView.as_view(), name="empleado_create_cbv"),
+    path("cbv/empleados/<int:pk>/editar/", emp_cbv.EmpleadoUpdateView.as_view(), name="empleado_update_cbv"),
+    path("cbv/empleados/<int:pk>/eliminar/", emp_cbv.EmpleadoDeleteView.as_view(), name="empleado_delete_cbv"),
 ]
+

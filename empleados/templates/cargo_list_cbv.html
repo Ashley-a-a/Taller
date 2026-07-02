@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block content %}
+<main class="container py-5">
+    <h1 class="text-center">Cargos (VBC)</h1>
+    <a href="{% url 'cargo_create_cbv' %}" class="btn btn-primary mb-3">Nuevo cargo</a>
+    <ul class="list-group">
+        {% for cargo in cargos %}
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+            <div><strong>{{ cargo.nombre }}</strong> — {{ cargo.descripcion }}</div>
+            <div>
+                <a href="{% url 'cargo_update_cbv' cargo.id %}" class="btn btn-sm btn-secondary">Editar</a>
+                <a href="{% url 'cargo_delete_cbv' cargo.id %}" class="btn btn-sm btn-danger">Eliminar</a>
+            </div>
+        </li>
+        {% empty %}
+        <li class="list-group-item">No hay cargos registrados.</li>
+        {% endfor %}
+    </ul>
+</main>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block content %}
+<main class="container py-5">
+    <h1 class="text-center">Empleados (VBC)</h1>
+    <a href="{% url 'empleado_create_cbv' %}" class="btn btn-primary mb-3">Nuevo empleado</a>
+    <table class="table table-bordered">
+        <thead>
+            <tr><th>Nombres</th><th>Apellidos</th><th>Correo</th><th>Sueldo</th><th>Ingreso</th><th>Cargo</th><th></th></tr>
+        </thead>
+        <tbody>
+            {% for e in empleados %}
+            <tr>
+                <td>{{ e.nombres }}</td>
+                <td>{{ e.apellidos }}</td>
+                <td>{{ e.correo }}</td>
+                <td>{{ e.sueldo }}</td>
+                <td>{{ e.fecha_ingreso }}</td>
+                <td>{{ e.cargo }}</td>
+                <td>
+                    <a href="{% url 'empleado_update_cbv' e.id %}" class="btn btn-sm btn-secondary">Editar</a>
+                    <a href="{% url 'empleado_delete_cbv' e.id %}" class="btn btn-sm btn-danger">Eliminar</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="7">No hay empleados registrados.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</main>
+{% endblock %}

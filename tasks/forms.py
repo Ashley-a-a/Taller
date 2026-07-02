@@ -6,7 +6,7 @@ class TaskForm(forms.ModelForm):
         model = Task
         fields = ['title', 'description', 'important']
         widgets = {
-            'title': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Write a title'}),
-            'description': forms.Textarea(attrs={'class': 'form-control', 'placeholder':'Write a description'}),
+            'title': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Escribe un titulo'}),
+            'description': forms.Textarea(attrs={'class': 'form-control', 'placeholder':'Escribe una descripción'}),
             'important': forms.CheckboxInput(attrs={'class': 'form-check-imput m-auto'}),
         }

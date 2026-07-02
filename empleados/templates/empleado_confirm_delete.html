@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+<main class="container py-5">
+    <h2>¿Eliminar "{{ object }}"?</h2>
+    <form method="POST">
+        {% csrf_token %}
+        <button class="btn btn-danger">Sí, eliminar</button>
+        <a href="{% url 'empleado_list_cbv' %}" class="btn btn-secondary">Cancelar</a>
+    </form>
+</main>
+{% endblock %}

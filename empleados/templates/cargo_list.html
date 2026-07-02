@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+<main class="container py-5">
+    <h1 class="text-center">Cargos</h1>
+    <a href="{% url 'cargo_create' %}" class="btn btn-primary mb-3">Nuevo cargo</a>
+    <ul class="list-group">
+        {% for cargo in cargos %}
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+            <div><strong>{{ cargo.nombre }}</strong> — {{ cargo.descripcion }}</div>
+            <div>
+                <a href="{% url 'cargo_update' cargo.id %}" class="btn btn-sm btn-secondary">Editar</a>
+                <form action="{% url 'cargo_delete' cargo.id %}" method="POST" class="d-inline">
+                    {% csrf_token %}
+                    <button class="btn btn-sm btn-danger">Eliminar</button>
+                </form>
+            </div>
+        </li>
+        {% empty %}
+        <li class="list-group-item">No hay cargos registrados.</li>
+        {% endfor %}
+    </ul>
+</main>
+{% endblock %}

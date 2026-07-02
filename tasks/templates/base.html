@@ -3,41 +3,55 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>TITULO</title>
+    <title>Taller Django</title>
     <link rel=stylesheet href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
   </head>
   <body>
 
+
   <nav class="navbar navbar-expand-lg bg-dark navbar-dark">
   <div class="container">
-    <a class="navbar-brand" href="#">Navbar</a>
+    <a class="navbar-brand" href="#">Empleados y tareas</a>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
     </button>
     <div class="collapse navbar-collapse" id="navbarNav">
       <ul class="navbar-nav ms-auto">
        <li class="nav-item">
-          <a href="/" class="nav-link">Home</a>
-        </li>
+          <a href="/" class="nav-link">Inicio</a>
+        
         {% if user.is_authenticated %}
         <li class="nav-item">
-          <a href="{% url 'tasks' %}" class="nav-link">Tasks pending</a>
+        </li>          <a href="{% url 'tasks' %}" class="nav-link">Tareas pendientes</a>
+
+        <li class="nav-item">
+          <a href="{% url 'task_completed' %}" class="nav-link">Tareas completadas</a>
         </li>
         <li class="nav-item">
-          <a href="{% url 'task_completed' %}" class="nav-link">Tasks completed</a>
+          <a href="/task/create/" class="nav-link">Crear tarea</a>
         </li>
         <li class="nav-item">
-          <a href="/task/create/" class="nav-link">Create task</a>
+          <a href="/logout" class="nav-link">Cerrar sesión</a>
+        </li>
         </li>
         <li class="nav-item">
-          <a href="/logout" class="nav-link">Logout</a>
+          <a href="{% url 'cargo_list' %}" class="nav-link">Cargos</a>
+        </li>
+        <li class="nav-item">
+          <a href="{% url 'empleado_list' %}" class="nav-link">Empleados</a>
+        </li>
+        <li class="nav-item">
+          <a href="{% url 'cargo_list_cbv' %}" class="nav-link">Cargos CBV</a>
+        </li>
+        <li class="nav-item">
+          <a href="{% url 'empleado_list_cbv' %}" class="nav-link">Empleados CBV</a>
         </li>
         {% else %}
         <li class="nav-item">
-          <a href="/signup" class="nav-link">Signup</a>
+          <a href="/signup" class="nav-link">Registrarse</a>
         </li>
         <li class="nav-item">
-          <a href="/signin" class="nav-link">Signin</a>
+          <a href="/signin" class="nav-link">Ingresar</a>
         </li>
         {% endif %}
       </ul>
@@ -47,5 +61,7 @@
 
     {% block content %} 
     {% endblock %}
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
   </body>
 </html>

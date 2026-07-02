@@ -44,7 +44,8 @@ def signup(request):
 def tasks(request):
     tasks = Task.objects.filter(user=request.user, datecompleted__isnull=True)
     return render(request, "tasks.html", {
-        'tasks': tasks
+        'tasks': tasks,
+        'titulo': 'Tareas pendientes'
     })
 
 @login_required    
@@ -52,7 +53,8 @@ def task_completed(request):
     tasks = Task.objects.filter(user=request.user, datecompleted__isnull=False).order_by
     ('-datecompleted')
     return render(request, "tasks.html", {
-        'tasks': tasks
+        'tasks': tasks,
+        'titulo': 'Tareas completadas' 
     })
 
 @login_required
@@ -128,7 +130,7 @@ def signin(request):
                 "signin.html",
                 {
                     "form": AuthenticationForm,
-                    "error": "Username or password is incorrect",
+                    "error": "Usuario o contraseña incorrectos",
                 },
             )
         else:
